@@ -910,7 +910,7 @@ private fun applyCheekBlushFromFaces(
             )
             canvas.drawCircle(cx, cy, radius, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = grad
-                xfermode = PorterDuffXfermode(PorterDuff.Mode.SOFT_LIGHT)
+                xfermode = PorterDuffXfermode(PorterDuff.Mode.OVERLAY)
             })
         }
     }
@@ -1082,7 +1082,7 @@ private fun applySkinBlushTint(
     originalInput: Bitmap,
     colorHex: Int,
     alpha: Float,
-    mode: PorterDuff.Mode = PorterDuff.Mode.SOFT_LIGHT
+    mode: PorterDuff.Mode = PorterDuff.Mode.OVERLAY
 ) {
     val mask = skinToneMask(originalInput)
     val tintLayer = Bitmap.createBitmap(originalInput.width, originalInput.height, Bitmap.Config.ARGB_8888)
